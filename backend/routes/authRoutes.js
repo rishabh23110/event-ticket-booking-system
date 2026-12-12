@@ -1,0 +1,12 @@
+const express = require('express');
+const asyncHandler = require('../middleware/asyncHandler');
+const { requireAuth } = require('../middleware/auth');
+const controller = require('../controllers/authController');
+
+const router = express.Router();
+router.post('/register', asyncHandler(controller.register));
+router.post('/login', asyncHandler(controller.login));
+router.get('/me', requireAuth, asyncHandler(controller.me));
+router.post('/logout', requireAuth, controller.logout);
+
+module.exports = router;

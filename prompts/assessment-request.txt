@@ -1,0 +1,347 @@
+I want to build the Event Ticket Booking System described in the attached Incubyte assessment PDF.
+
+Build this project as a developer with around 6 months of programming experience. Keep the code simple, clean, readable, and easy to understand. Do not overcomplicate the implementation or introduce unnecessary design patterns or advanced architecture.
+
+## 1. Technology Stack
+
+Frontend:
+- React.js with Vite
+- JavaScript
+- HTML
+- CSS
+- Tailwind CSS
+- Axios
+- React Router
+
+Backend:
+- Node.js
+- Express.js
+- JavaScript
+- PostgreSQL
+- pg package for database connection
+- JWT for authentication
+- bcrypt for password hashing
+
+Testing:
+- Jest
+- Supertest
+- React Testing Library
+
+## 2. Project Structure
+
+Keep the folder structure simple.
+
+Create two main folders:
+
+- frontend
+- backend
+
+Backend structure:
+
+backend/
+- config/
+- controllers/
+- routes/
+- middleware/
+- tests/
+- database/
+- server.js
+- package.json
+- .env
+
+Frontend structure:
+
+frontend/
+- src/
+  - components/
+  - pages/
+  - context/
+  - services/
+  - App.jsx
+  - main.jsx
+- package.json
+
+Avoid creating too many unnecessary files.
+
+## 3. Authentication
+
+Implement:
+- User registration.
+- User login.
+- Password hashing using bcrypt.
+- JWT authentication.
+- Logout functionality.
+- Protected routes.
+
+There should be two types of users:
+- Admin
+- Customer
+
+Customers should be created through registration. Admin users should be created using a database seed script.
+
+## 4. Event Management
+
+Each event should have:
+- ID
+- Event code
+- Event name
+- Description
+- Venue
+- Category
+- Date and time
+- Ticket price
+- Total seats
+- Available seats
+
+Implement these APIs:
+
+- POST /api/events
+- GET /api/events
+- GET /api/events/:id
+- GET /api/events/search
+- PUT /api/events/:id
+- DELETE /api/events/:id
+- POST /api/events/:id/add-seats
+
+Only admins should be allowed to create, update, delete events and add seats.
+
+Customers should be able to view and search events.
+
+## 5. Ticket Booking
+
+Implement:
+
+POST /api/events/:id/book
+
+The user should be able to select the number of tickets they want to book.
+
+Implement the following validations:
+- Ticket count must be at least 1.
+- Ticket count must be a whole number.
+- Requested tickets must not exceed available seats.
+- Past events cannot be booked.
+- Users must be logged in to book tickets.
+
+After successful booking:
+- Create a booking record in PostgreSQL.
+- Decrease the available seats.
+- Calculate the total price.
+- Show a booking confirmation.
+
+Use PostgreSQL transactions to make sure seats are not oversold when multiple users book tickets simultaneously.
+
+## 6. Booking Cancellation
+
+Implement:
+
+- GET /api/bookings/me
+- POST /api/bookings/:id/cancel
+
+Users should be able to see their bookings and cancel eligible bookings.
+
+Rules:
+- Only the booking owner can cancel.
+- Cancellation is allowed only before the event starts.
+- A booking cannot be cancelled twice.
+- Update booking status to cancelled.
+- Return the cancelled tickets to available seats.
+
+## 7. Database
+
+Use PostgreSQL and create three tables:
+
+**users**
+- id
+- name
+- email
+- password_hash
+- role
+- created_at
+
+**events**
+- id
+- event_code
+- name
+- description
+- venue
+- category
+- event_date
+- ticket_price
+- total_seats
+- available_seats
+- created_at
+
+**bookings**
+- id
+- user_id
+- event_id
+- tickets
+- ticket_price
+- total_price
+- status
+- booked_at
+
+Use proper primary keys, foreign keys, unique constraints and basic validation constraints.
+
+Create a database setup SQL file so that I can easily create the database and tables.
+
+## 8. Frontend
+
+Build a modern and responsive website.
+
+The design should be simple, attractive and professional. Take inspiration from BookMyShow and Eventbrite.
+
+Create the following pages:
+
+**Home Page**
+- Navigation bar.
+- Hero section.
+- Search bar.
+- Upcoming events.
+- Event categories.
+- Featured events.
+
+**Login Page**
+- Email and password fields.
+- Login button.
+- Validation messages.
+
+**Register Page**
+- Name, email and password fields.
+- Registration button.
+- Validation messages.
+
+**Events Page**
+- Display all upcoming events.
+- Event cards with name, date, venue and price.
+- Search and category filters.
+- Book ticket button.
+
+**Event Details Page**
+- Complete event information.
+- Ticket quantity selector.
+- Total price calculation.
+- Book Now button.
+
+**My Bookings Page**
+- Display all bookings of the logged-in user.
+- Show event details.
+- Show ticket count and total price.
+- Show booking status.
+- Cancel booking button where applicable.
+
+**Admin Dashboard**
+- Display all events.
+- Add event form.
+- Edit event.
+- Delete event.
+- Add seats to an existing event.
+- Show basic booking information.
+
+## 9. Testing
+
+Follow TDD as required by the assessment.
+
+Write tests before implementing the main functionality.
+
+Start with authentication tests, then event management tests, followed by booking and cancellation tests.
+
+Test important cases:
+- Successful registration and login.
+- Duplicate email.
+- Invalid login.
+- Admin permissions.
+- Event creation.
+- Duplicate event code.
+- Event searching.
+- Successful ticket booking.
+- Booking more tickets than available.
+- Booking a past event.
+- Successful cancellation.
+- Cancelling another user's booking.
+- Cancelling twice.
+- Seats being restored after cancellation.
+- Multiple users booking simultaneously without overselling.
+
+Use Jest and Supertest for backend API testing.
+
+## 10. Error Handling
+
+Add basic error handling throughout the application.
+
+Show meaningful messages for:
+- Invalid login.
+- Duplicate email.
+- Invalid event details.
+- Event not found.
+- Sold-out events.
+- Insufficient seats.
+- Invalid ticket count.
+- Unauthorized actions.
+
+Use appropriate HTTP status codes.
+
+## 11. README and Documentation
+
+Create a README.md containing:
+- Project introduction.
+- Features.
+- Technologies used.
+- Folder structure.
+- PostgreSQL database setup.
+- Backend installation.
+- Frontend installation.
+- Environment variable setup.
+- Commands to run the application.
+- Commands to run tests.
+- API endpoints.
+- Screenshots section.
+- My AI Usage section.
+
+Also create a prompts/ folder to store the complete AI conversation history as required by the assessment.
+
+## 12. Important Instructions
+
+- Do not use TypeScript. Use JavaScript.
+- Use Node.js and Express.js for the backend.
+- Use PostgreSQL instead of MongoDB.
+- Keep the code beginner-friendly.
+- Use simple functions and straightforward logic.
+- Avoid unnecessary abstractions and complicated architecture.
+- Do not use microservices.
+- Do not introduce Redux unless absolutely necessary.
+- Do not add unnecessary features outside the assessment.
+- Do not hardcode event data in the frontend.
+- Connect the frontend to the actual backend APIs.
+- All buttons and forms should work.
+- Store all application data in PostgreSQL.
+- Make sure authentication and authorization work correctly.
+- Make sure the booking and cancellation functionality works correctly.
+- Handle concurrent booking requests safely.
+- Write meaningful tests.
+
+## 13. Development Process
+
+Build the project step by step.
+
+First, create the project folders and install dependencies.
+
+Second, configure PostgreSQL and create the database tables.
+
+Third, implement registration and login.
+
+Fourth, implement event APIs.
+
+Fifth, implement ticket booking and cancellation.
+
+Sixth, write and run backend tests.
+
+Seventh, build the React frontend and connect it to the backend.
+
+Finally, test the complete application.
+
+After completing each step, explain which files were created and what they do.
+
+Do not generate the entire project in one huge response. Work module by module, run the application, fix errors, and continue.
+
+The final result should look like a genuine project built by a junior full-stack developer, with understandable code and working functionality. Do not sacrifice correctness or security just to make the implementation look simple.

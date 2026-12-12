@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+backend/.env
+frontend/.env
+coverage/
+
+# Local screenshots containing personal details; use redacted copies for sharing.
+screenshots/Screenshot 2026-12-12 195003.png
+screenshots/Screenshot 2026-12-12 195222.png
+screenshots/Screenshot 2026-12-12 195351.png
